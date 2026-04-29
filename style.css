@@ -1,0 +1,763 @@
+/* main stylesheet for the platform */
+
+/* global reset and base styles */
+* { box-sizing: border-box; }
+
+/* base body layout and typography */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f6f7fb;
+  color: #111;
+}
+
+/* default link styling */
+a { text-decoration: none; color: inherit; }
+
+/* main page layout structure */
+.page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+/* header layout and branding */
+.header {
+  width: 100%;
+  background: #ffffff;
+  border-bottom: 1px solid #e6e6e6;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px;
+}
+
+.brand {
+  font-weight: 700;
+  font-size: 20px;
+}
+
+.brand a {
+  display: inline-block;
+}
+
+/* header search bar styling */
+.header-search {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.header-search form {
+  width: min(520px, 100%);
+  display: flex;
+  gap: 8px;
+}
+
+.header-search input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #dcdcdc;
+  border-radius: 8px;
+}
+
+/* header right side actions */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* logged in user mini profile card */
+.user-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #f7f7f7;
+  border: 1px solid #e6e6e6;
+}
+
+.user-photo {
+  width: 60px;
+  height: 60px;
+  border-radius: 999px;
+  background: #ddd;
+}
+
+/* user role visual styles */
+.user-card.role-client {
+  border: 1px solid #007BFF;
+  background: #E7F3FF;
+}
+.user-card.role-freelancer {
+  border: 1px solid #28A745;
+  background: #D4EDDA;
+}
+
+.user-meta strong { display: block; }
+.user-meta span { font-size: 13px; color: #444; }
+
+/* shopping cart icon and badge */
+.cart {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid #e6e6e6;
+  background: #fff;
+}
+
+.cart-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #DC3545;
+  color: #fff;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* content area layout: navigation + main */
+.content {
+  display: flex;
+  width: 100%;
+}
+
+/* side navigation menu */
+.nav {
+  width: 15%;
+  min-width: 180px;
+  background: #ffffff;
+  border-right: 1px solid #e6e6e6;
+  padding: 14px 10px;
+}
+
+.nav a {
+  display: block;
+  padding: 10px 10px;
+  border-radius: 8px;
+  color: #111;
+  margin-bottom: 6px;
+}
+
+.nav a.active {
+  font-weight: 700;
+  background: #eef2ff;
+}
+
+/* main page content area */
+.main {
+  width: 85%;
+  padding: 18px;
+}
+
+/* layout aliases (for requirements compliance) */
+.main-content {
+  width: 85%;
+  padding: 18px;
+}
+
+.sidebar {
+  width: 15%;
+  min-width: 180px;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.wrapper {
+  width: 100%;
+}
+
+/* footer section styling */
+.footer {
+  width: 100%;
+  background: #111;
+  color: #eee;
+  padding: 16px 18px;
+}
+
+.footer a {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.footer-links {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+/* reusable card container */
+.card {
+  background: #fff;
+  border: 1px solid #e6e6e6;
+  border-radius: 12px;
+  padding: 16px;
+  max-width: 520px;
+}
+
+.form-row {
+  margin-bottom: 14px;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+/* form input elements */
+input, select, textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #dcdcdc;
+  border-radius: 8px;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid #c7d2fe;
+  border-color: #6b7cff;
+}
+
+/* feedback messages (error / success) */
+.msg {
+  padding: 10px 12px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.msg.error {
+  color: #b00020;
+  background: #ffe9ed;
+  border: 1px solid #ffb7c3;
+}
+
+.msg.success {
+  color: #0f5132;
+  background: #d1e7dd;
+  border: 1px solid #a3cfbb;
+}
+
+/* base badge */
+.badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* badge variants */
+.badge-featured {
+  background: #FFD700;
+  color: #111;
+}
+
+.badge-new {
+  background: #007BFF;
+  color: #fff;
+}
+
+.badge-top-rated {
+  background: #28A745;
+  color: #fff;
+}
+
+.badge-warning {
+  background: #FFC107;
+  color: #111;
+}
+
+.badge-success {
+  background: #28A745;
+  color: #fff;
+}
+
+/* badges on service cards */
+.service-card { 
+  position: relative; 
+}
+
+.badge-on-card{
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 5;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.18);
+}
+
+/* stack badges if more than one */
+.badge-on-card-2 { top: 42px; }
+.badge-on-card-3 { top: 74px; }
+
+/* status text / badge helpers */
+.status-active {
+  color: #28A745;
+  font-weight: 700;
+}
+
+.status-inactive {
+  color: #6C757D;
+  font-weight: 700;
+}
+
+.status-pending {
+  color: #FFC107;
+  font-weight: 700;
+}
+
+.status-completed {
+  color: #6F42C1;
+  font-weight: 700;
+}
+
+.status-cancelled {
+  color: #DC3545;
+  font-weight: 700;
+}
+
+/* button styles */
+.btn {
+  display: inline-block;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.btn-primary {
+  background: #2d4bff;
+  color: #fff;
+}
+
+.btn-secondary {
+  background: #f2f2f2;
+  border-color: #ddd;
+  color: #111;
+}
+
+/* success button */
+.btn-success {
+  background: #28A745;
+  color: #fff;
+}
+
+/* disabled button */
+.btn-disabled {
+  background: #e9ecef;
+  color: #6C757D;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* small button */
+.btn-sm {
+  padding: 6px 10px;
+  font-size: 13px;
+}
+
+/* table layout and styling */
+.table-wrap {
+  background: #fff;
+  border: 1px solid #e6e6e6;
+  border-radius: 12px;
+  padding: 0;
+  overflow: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 12px;
+  border-bottom: 1px solid #efefef;
+  text-align: center;
+}
+
+thead th {
+  position: sticky;
+  top: 0;
+  background: #f3f4f6;
+  z-index: 1;
+}
+
+tbody tr:nth-child(even) { background: #fafafa; }
+tbody tr:hover { background: #f0f7ff; }
+
+/* services filter bar */
+.filter-bar { 
+  margin-bottom: 12px; 
+  max-width: 100%;
+}
+
+.filter-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: end;
+}
+
+.filter-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 220px;
+  flex: 1;
+}
+
+.filter-item input,
+.filter-item select {
+  background: #fff;
+  border: 1px solid #dcdcdc;
+  color: #111;
+}
+.filter-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+/* my services page specific tweaks */
+.stats-card {
+  margin-bottom: 12px;
+}
+
+.service-thumb {
+  width: 70px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+
+td.actions {
+  white-space: nowrap;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.card ul { margin: 10px 0 0; padding-left: 18px; }
+.card li { margin: 6px 0; }
+.card { margin-bottom: 12px; }
+
+/* browse services grid layout */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+@media (max-width: 1100px) {
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 700px) {
+  .services-grid { grid-template-columns: 1fr; }
+}
+
+/* individual service card */
+.service-card {
+  display: block;
+  background: #fff;
+  border: 1px solid #DEE2E6;
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+  overflow: hidden;
+  transition: all 0.25s ease;
+}
+
+.service-card:hover {
+  box-shadow: 0 6px 14px rgba(0,0,0,0.14);
+  transform: translateY(-2px);
+}
+
+.service-card-image img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+}
+
+.service-card-body {
+  padding: 14px;
+}
+
+.service-card-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.service-card-freelancer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: #6C757D;
+  margin-bottom: 10px;
+}
+
+.mini-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: #E9ECEF;
+  display: inline-block;
+}
+
+.service-card-category {
+  font-size: 13px;
+  color: #6C757D;
+  margin-bottom: 10px;
+}
+
+.service-card-price {
+  font-size: 18px;
+  font-weight: 800;
+  color: #28A745;
+}
+
+.service-card-delivery {
+  font-size: 13px;
+  color: #6C757D;
+  margin-top: 4px;
+}
+
+.service-card-desc {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #212529;
+  line-height: 1.5;
+}
+
+/* page title with action button */
+.page-title-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:12px;
+}
+
+/* destructive action button */
+.btn-danger { background:#ef4444; color:#fff; }
+.btn-danger:hover { opacity:.9; }
+
+/* pagination container
+   wraps page numbers and controls */
+.pagination {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+/* single page item
+   represents one page number */
+.pagination a {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  background: #fff;
+}
+
+/* active page
+   highlights current page */
+.pagination a.active {
+  background: #2d4bff;
+  color: #fff;
+  font-weight: 700;
+}
+
+/* featured service card
+   highlights special / promoted services */
+.service-card-featured {
+  border: 2px solid #FFD700;
+}
+
+/* new service indicator
+   visually marks recently added services */
+.service-card-new {
+  box-shadow: 0 0 0 2px #007BFF inset;
+}
+
+/* top rated service
+   shows high quality services */
+.service-card-top-rated {
+  border-top: 4px solid #28A745;
+}
+
+/* order progress timeline
+   used to show order steps visually */
+.order-timeline {
+  margin: 30px 0;
+}
+
+/* single timeline step
+   represents one order status */
+.timeline-item {
+  position: relative;
+  padding-left: 50px;
+  margin-bottom: 30px;
+}
+
+/* timeline icon
+   shows status symbol */
+.timeline-icon {
+  position: absolute;
+  left: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #DEE2E6;
+}
+
+/* progress breadcrumb 3 steps */
+.progress-steps{
+  background:#F8F9FA;
+  border:1px solid #DEE2E6;
+  border-radius:12px;
+  padding:14px 16px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  margin: 12px 0 16px;
+}
+
+.progress-steps .step{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+  min-width:140px;
+  text-align:center;
+}
+
+.progress-steps .circle{
+  width:46px;
+  height:46px;
+  border-radius:999px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:700;
+}
+
+/* completed */
+.progress-steps .step.completed{
+  text-decoration:none;
+  cursor:pointer;
+}
+.progress-steps .step.completed .circle{
+  background:#28A745;
+  color:#FFFFFF;
+  position:relative;
+}
+.progress-steps .step.completed .circle::before{
+  content:"✓";
+  font-weight:700;
+}
+.progress-steps .step.completed:hover .circle{
+  background:#218838;
+}
+.progress-steps .step.completed .label{
+  color:#28A745;
+  font-weight:600;
+}
+
+/* current */
+.progress-steps .step.current .circle{
+  background:#007BFF;
+  color:#FFFFFF;
+}
+.progress-steps .step.current .label{
+  color:#007BFF;
+  font-weight:700;
+}
+
+/* pending */
+.progress-steps .step.pending .circle{
+  background:transparent;
+  border:2px solid #6C757D;
+  color:#6C757D;
+}
+.progress-steps .step.pending .circle::before{
+  content:"";
+}
+.progress-steps .step.pending .label{
+  color:#6C757D;
+  font-weight:400;
+}
+
+/* connector lines */
+.progress-steps .line{
+  height:3px;           
+  width:120px;
+  border-radius:999px;
+  background:#DEE2E6;   
+}
+.progress-steps .line.completed{ background:#28A745; }
+.progress-steps .line.pending{ background:#DEE2E6; }
+
+/* upload area  */
+.upload-area{
+  border:2px dashed #DEE2E6;
+  border-radius:8px;
+  padding:30px;
+  background:#F8F9FA;
+  text-align:center;
+}
+
+.upload-input{
+  display:none; 
+}
+
+.upload-btn{
+  display:inline-block;
+  margin-bottom:10px;
+}
+
+.upload-area .hint{
+  font-size:13px;
+  color:#6C757D;
+}
+
+/* field error style */
+.field-error{
+  margin-top:6px;
+  color:#DC3545;
+  font-size:13px;
+}
+
+/* Subcategory optgroup styling */
+select optgroup{
+  font-weight:700;
+  background:#F8F9FA;
+  padding:8px;
+}
+select option{
+  padding-left:20px;
+}
